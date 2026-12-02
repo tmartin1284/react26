@@ -46,6 +46,7 @@
   border: 0;
   border-bottom: 3px dashed grey;
   padding: 0;
+  background-color: rgb(73, 220, 193);
 }
 .Deseo-input__label {
   font-weight: 700;
