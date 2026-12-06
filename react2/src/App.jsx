@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import NewDeseo from "./DeseoInput/NewDeseo";
 import "./App.css";
+import DeseoList from "./DeseoOutput/DeseoList";
 
 export default function App() {
   const [deseos, setDeseos] = useState(() => [
@@ -11,18 +12,33 @@ export default function App() {
   ]);
 
   function addDeseo(descDeseo) {
-    setDeseos([
-      ...deseos,
+    setDeseos((prevDeseos) => [
+      ...prevDeseos,
       { titulo: descDeseo, hecho: false, fecha: Date.now() },
     ]);
+
+    /*[
+      ...deseos,
+      { titulo: descDeseo, hecho: false, fecha: Date.now() },
+    ]);*/
     console.log("Deseo añadido: " + descDeseo);
     console.log("numero de deseos: " + deseos.length);
   }
+
+  function onCambiarDeseo(index) {
+    setDeseos((prevDeseos) => {
+      const newDeseos = [...prevDeseos];
+      newDeseos[index].hecho = !newDeseos[index].hecho;
+      return newDeseos;
+    });
+  }
+
   return (
     <>
       <div background-color="red">
         <h1>Deseos</h1>
         <NewDeseo onAddDeseo={addDeseo} />
+        <DeseoList listaDeseos={deseos} onHechoChange={onCambiarDeseo} />
       </div>
     </>
   );

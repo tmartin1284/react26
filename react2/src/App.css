@@ -107,3 +107,10 @@
   color: red;
   font-weight: bold;
 }
+
+.Deseo-Item h1 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: black;
+}
