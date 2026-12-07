@@ -20,7 +20,7 @@ export default function DeseoList({ listaDeseos, onHechoChange }) {
           <DeseoItem
             key={index}
             deseo={des}
-            onHechoChange={() => onHechoChange(index)}
+            onHechoChange={(hecho) => onHechoChange(index, hecho)}
           />
         ))}
       </ul>

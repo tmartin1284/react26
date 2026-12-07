@@ -25,10 +25,10 @@ export default function App() {
     console.log("numero de deseos: " + deseos.length);
   }
 
-  function onCambiarDeseo(index) {
+  function onCambiarDeseo(index, hecho) {
     setDeseos((prevDeseos) => {
       const newDeseos = [...prevDeseos];
-      newDeseos[index].hecho = !newDeseos[index].hecho;
+      newDeseos[index].hecho = hecho;
       return newDeseos;
     });
   }
