@@ -4,14 +4,17 @@ import "../App.css";
 
 export default function EmotiShow({ selectedEmoti }) {
   if (selectedEmoti === null) {
-    return <h1>Selecciona un emoticono</h1>;
+    return <h1>emoticono no seleccionado</h1>;
   } else {
-    <>
-      <h1> has clicao </h1>
-      <h2> {selectedEmoti.symbol} </h2>
-      <p> {selectedEmoti.name} </p>
-      <p> {selectedEmoti.meaning} </p>
-    </>;
+    return (
+      <div className="emotis-show">
+        {console.log("Selected Emoti in EmotiShow:", selectedEmoti)}
+        <h2> has clicao en </h2>
+        <h2> {selectedEmoti.symbol} </h2>
+        <p> {selectedEmoti.name} </p>
+        <p> {selectedEmoti.meaning} </p>
+      </div>
+    );
   }
 }
 

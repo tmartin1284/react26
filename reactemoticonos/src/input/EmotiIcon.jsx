@@ -12,9 +12,8 @@ export default function EmotiIcon({ emoti, onSelectedEmoti }) {
 
   return (
     <>
-      <button onClick={clickHandler}> {emoti.symbol}</button>
-      <p> {emoti.name} </p>
-      <p> {count} </p>
+      <button onClick={clickHandler}> {emoti.symbol + count}</button>
+      {/* <p> {emoti.name} </p> */}
     </>
   );
 }

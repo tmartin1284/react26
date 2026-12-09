@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import EmotiShow from "./output/EmotiShow.jsx";
 import EmotiList from "./input/EmotiList.jsx";
@@ -100,11 +100,15 @@ export default function App() {
     },
   ];
 
+  useEffect(() => {
+    // console.log("Selected Emoti:", selectedEmoti);
+  }, [selectedEmoti]);
+
   return (
     <>
-      <h1>Emoticonos</h1>
+      <h1>Emoticonos 26</h1>
       <EmotiList emotis={emotis} onSelectedEmoti={setSelectedEmoti} />
-      <EmotiShow selected={selectedEmoti} />
+      <EmotiShow selectedEmoti={selectedEmoti} />
     </>
   );
 }

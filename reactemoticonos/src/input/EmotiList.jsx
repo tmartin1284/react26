@@ -8,17 +8,15 @@ export default function EmotiList({ emotis, onSelectedEmoti }) {
 
   return (
     <>
-      <table>
-        <thead>
-          <tr>
-            {emotis.map((emoti) => (
-              <td key={emoti.id} onClick={() => onSelectedEmoti(emoti)}>
-                <EmotiIcon emoti={emoti} onSelectedEmoti={onSelectedEmoti} />
-              </td>
-            ))}
-          </tr>
-        </thead>
-      </table>
+      <div>
+        {emotis.map((emoti) => (
+          <EmotiIcon
+            key={emoti.id}
+            emoti={emoti}
+            onSelectedEmoti={onSelectedEmoti}
+          />
+        ))}
+      </div>
     </>
   );
 }
@@ -35,3 +33,19 @@ EmotiList.propTypes = {
 
   onSelectedEmoti: PropTypes.func.isRequired,
 };
+
+/*<table>
+  <thead>
+    <tr>
+      {emotis.map((emoti) => (
+        <td key={emoti.id}>
+          <EmotiIcon
+            key={emoti.id}
+            emoti={emoti}
+            onSelectedEmoti={onSelectedEmoti}
+          />
+        </td>
+      ))}
+    </tr>
+  </thead>
+</table>;*/
