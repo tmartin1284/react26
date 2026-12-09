@@ -39,6 +39,16 @@ export default function App() {
         <h1>Deseos</h1>
         <NewDeseo onAddDeseo={addDeseo} />
         <DeseoList listaDeseos={deseos} onHechoChange={onCambiarDeseo} />
+        <button
+          className="Deseo-lista__button"
+          onClick={() => {
+            setDeseos((prevDeseos) =>
+              prevDeseos.filter((deseo) => !deseo.hecho),
+            );
+          }}
+        >
+          Limpiar hechos
+        </button>
       </div>
     </>
   );
