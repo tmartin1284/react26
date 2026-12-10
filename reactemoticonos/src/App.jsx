@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import EmotiShow from "./output/EmotiShow.jsx";
 import EmotiList from "./input/EmotiList.jsx";
@@ -6,6 +6,8 @@ import "./App.css";
 
 export default function App() {
   const [selectedEmoti, setSelectedEmoti] = useState(null);
+  const [penul, setPenul] = useState(null);
+  const [antepenul, setAntepenul] = useState(null);
 
   const emotis = [
     {
@@ -100,15 +102,22 @@ export default function App() {
     },
   ];
 
-  useEffect(() => {
-    // console.log("Selected Emoti:", selectedEmoti);
-  }, [selectedEmoti]);
+  function handleSelectedEmoti(emoti) {
+    if (penul) setAntepenul(penul);
+    if (selectedEmoti) setPenul(selectedEmoti);
 
+    if (!selectedEmoti || emoti.id !== selectedEmoti.id)
+      setSelectedEmoti(emoti);
+  }
   return (
     <>
       <h1>Emoticonos 26</h1>
-      <EmotiList emotis={emotis} onSelectedEmoti={setSelectedEmoti} />
+      <EmotiList emotis={emotis} onSelectedEmoti={handleSelectedEmoti} />
+      <h3>Emoticono seleccionado</h3>
       <EmotiShow selectedEmoti={selectedEmoti} />
+      <h3>Historial de selecciones</h3>
+      <EmotiShow selectedEmoti={penul} />
+      <EmotiShow selectedEmoti={antepenul} />
     </>
   );
 }

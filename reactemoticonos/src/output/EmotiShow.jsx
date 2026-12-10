@@ -8,8 +8,6 @@ export default function EmotiShow({ selectedEmoti }) {
   } else {
     return (
       <div className="emotis-show">
-        {console.log("Selected Emoti in EmotiShow:", selectedEmoti)}
-        <h2> has clicao en </h2>
         <h2> {selectedEmoti.symbol} </h2>
         <p> {selectedEmoti.name} </p>
         <p> {selectedEmoti.meaning} </p>
