@@ -11,7 +11,3 @@ export type equipo = {
   nombreentrenador: string;
   imagenentrenador: string;
 };
-
-export type listaEquipos = {
-  equipos: equipo[];
-};
