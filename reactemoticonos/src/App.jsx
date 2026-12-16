@@ -8,7 +8,7 @@ export default function App() {
   const [selectedEmoti, setSelectedEmoti] = useState(null);
   const [penul, setPenul] = useState(null);
   const [antepenul, setAntepenul] = useState(null);
-
+  const [otro, setOtro] = useState(null);
   const emotis = [
     {
       id: 1,
@@ -103,6 +103,7 @@ export default function App() {
   ];
 
   function handleSelectedEmoti(emoti) {
+    if (antepenul) setOtro(antepenul);
     if (penul) setAntepenul(penul);
     if (selectedEmoti) setPenul(selectedEmoti);
 
@@ -118,6 +119,7 @@ export default function App() {
       <h3>Historial de selecciones</h3>
       <EmotiShow selectedEmoti={penul} />
       <EmotiShow selectedEmoti={antepenul} />
+      <EmotiShow selectedEmoti={otro} />
     </>
   );
 }
